@@ -24,7 +24,10 @@ export const config = {
   outputDirectory: "dist",
   rewrites: [
     ...proxiedRoutes,
-    ...(privacy ? [{ source: "/privacy", destination: privacy.href }] : []),
+    ...(privacy ? [
+      { source: "/privacy", destination: privacy.href },
+      { source: "/terms", destination: new URL("terms.html", privacy).href },
+    ] : []),
     { source: "/(.*)", destination: "/index.html" },
   ],
 };
