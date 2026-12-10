@@ -82,6 +82,10 @@ function AuthScreen({ signup, sessionError }) {
         <Link to={signup ? "/login" : "/signup"}>{signup ? "Sign in" : "Create an account"}</Link>
       </p>
       <Link className="auth-demo" to="/inbox?demo=1" reloadDocument>Try sample inbox</Link>
+      {import.meta.env.VITE_PRIVACY_POLICY_URL?.trim() && <>
+        <p>MailPilot helps you manage Gmail, find deadlines, and ask questions about your recent messages.</p>
+        <a href="/privacy">Privacy Policy</a>
+      </>}
     </section>
   </main>;
 }

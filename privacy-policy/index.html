@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | MailPilot AI</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172b49; background: #f4f7fb; }
+    body { margin: 0; }
+    main { max-width: 46rem; margin: auto; padding: clamp(1.25rem, 5vw, 4rem); }
+    h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: .5rem 0 1rem; }
+    h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
+    p, li { line-height: 1.65; }
+    a { color: #174c9f; text-underline-offset: .15em; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="https://mail-pilot-two.vercel.app/">MailPilot AI</a>
+  <h1>Privacy Policy</h1>
+  <p>Last updated <time datetime="2026-12-11">11 December 2026</time></p>
+  <p>MailPilot AI is a Gmail workspace for reading and managing email, extracting reminders, and asking questions about recent mail. This policy explains how MailPilot handles information when you use those features.</p>
+
+  <h2>Google account and mailbox data</h2>
+  <p>When you sign in, MailPilot requests your Google account identifier, email address, basic profile access, and permission to manage Gmail. It uses Gmail access to synchronize messages and perform actions you request, such as reading email, changing labels, managing drafts, and sending replies. If you connect Google Calendar separately, MailPilot can create events from reminders you choose to add.</p>
+  <p>The backend runs on Render. It stores Google authorization credentials in encrypted form and uses MongoDB to cache recent messages and save account settings, derived highlights, reminders, and notifications. The mailbox cache covers the current calendar day and the previous six days in your configured timezone. Saved reminders and other derived records have a separate lifecycle and can outlast the cached message body.</p>
+
+  <h2>Gemini features</h2>
+  <p>When you request a Gemini analysis or suggested reply, MailPilot sends the selected message's text and metadata to Google Gemini. When you start mailbox chat, MailPilot sends your question with a snapshot of the eligible messages in the seven-day cache. That may include sender and recipient details, subjects, timestamps, labels, and cleaned message bodies. Attachments are excluded. MailPilot withholds the body and replaces the subject of detected verification emails in the chat snapshot.</p>
+  <p>Gemini can store conversation context for follow-up questions under its own data handling terms. Google's unpaid Gemini terms describe how submitted content may be used to improve Google products and instruct users to keep sensitive, confidential, and personal data out of unpaid requests. The sample inbox uses synthetic data and does not send your Gmail content to Gemini. <a href="https://aistudio.google.com/docs/terms">Gemini API terms</a></p>
+
+  <h2>Disconnecting and deleting data</h2>
+  <p>Use <strong>Settings → Disconnect Gmail</strong> to revoke MailPilot's Gmail connection. Disconnecting stops syncing and leaves existing cached data and reminders in MailPilot. To request deletion of your MailPilot account and its stored data, email <a href="mailto:rahulpachori0278@gmail.com">rahulpachori0278@gmail.com</a> from the account you connected. Google handles information already processed by its services under the applicable terms.</p>
+
+  <h2>Google data and contact</h2>
+  <p>MailPilot's use of information received from Google Workspace scopes will adhere to the <a href="https://developers.google.com/workspace/workspace-api-user-data-developer-policy">Google Workspace User Data and Developer Policy</a>, including its Limited Use requirements. Use the contact address above for questions about this policy.</p>
+</main>
+</body>
+</html>
