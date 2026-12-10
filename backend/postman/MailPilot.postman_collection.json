@@ -1,0 +1,550 @@
+{
+  "info": {
+    "name": "MailPilot local backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET /health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "GET /auth/google",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/auth/google"
+      }
+    },
+    {
+      "name": "GET /auth/callback",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/auth/callback"
+      }
+    },
+    {
+      "name": "POST /auth/demo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/demo",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /auth/refresh",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/refresh",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /auth/logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/logout",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/me",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/me"
+      }
+    },
+    {
+      "name": "POST /api/disconnect",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/disconnect",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /api/account",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/account",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"confirm\": \"DELETE\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /api/sync",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/sync",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/status"
+      }
+    },
+    {
+      "name": "GET /api/ai/health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/ai/health"
+      }
+    },
+    {
+      "name": "PATCH /api/settings",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/settings",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"paused\": false,\n  \"timezone\": \"Asia/Kolkata\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/mail",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/mail"
+      }
+    },
+    {
+      "name": "GET /api/mail/{id}/html",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/mail/{{id}}/html"
+      }
+    },
+    {
+      "name": "GET /api/mail/{id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/mail/{{id}}"
+      }
+    },
+    {
+      "name": "GET /api/threads/{id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/threads/{{id}}"
+      }
+    },
+    {
+      "name": "PATCH /api/mail/{id}/category",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/mail/{{id}}/category",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"category\": \"ACADEMIC\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/mail/{id}/files/{index}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/mail/{{id}}/files/{{index}}"
+      }
+    },
+    {
+      "name": "GET /api/labels",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/labels"
+      }
+    },
+    {
+      "name": "POST /api/mail/{id}/action",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/mail/{{id}}/action",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"action\": \"archive\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/drafts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/drafts"
+      }
+    },
+    {
+      "name": "GET /api/drafts/{id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/drafts/{{id}}"
+      }
+    },
+    {
+      "name": "POST /api/drafts",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/drafts",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"to\": [\n    \"your-address@example.com\"\n  ],\n  \"subject\": \"MailPilot test\",\n  \"text\": \"Testing my local backend.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "PUT /api/drafts/{id}",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/drafts/{{id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"to\": [\n    \"your-address@example.com\"\n  ],\n  \"subject\": \"MailPilot test\",\n  \"text\": \"Testing my local backend.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /api/drafts/{id}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/drafts/{{id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"to\": [\n    \"your-address@example.com\"\n  ],\n  \"subject\": \"MailPilot test\",\n  \"text\": \"Testing my local backend.\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /api/send",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{sendKey}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/send",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"to\": [\n    \"your-address@example.com\"\n  ],\n  \"subject\": \"MailPilot test\",\n  \"text\": \"Testing my local backend.\",\n  \"confirm\": true\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /api/ai/{task}",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/ai/{{task}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": \"example\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/jobs/{id}",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/jobs/{{id}}"
+      }
+    },
+    {
+      "name": "GET /api/reminders",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/reminders"
+      }
+    },
+    {
+      "name": "POST /api/reminders",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reminders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Review application\",\n  \"type\": \"TASK\",\n  \"dueAt\": \"2027-01-10T12:00:00Z\"\n}"
+        }
+      }
+    },
+    {
+      "name": "PATCH /api/reminders/{id}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reminders/{{id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"COMPLETED\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /api/reminders/{id}/calendar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/reminders/{{id}}/calendar",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"endAt\": \"2027-01-10T12:30:00Z\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/insights",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/insights"
+      }
+    },
+    {
+      "name": "GET /api/followups",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/followups"
+      }
+    },
+    {
+      "name": "GET /api/notifications",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/notifications"
+      }
+    },
+    {
+      "name": "PATCH /api/notifications/{id}",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-MailPilot",
+            "value": "1"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/notifications/{{id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/analytics",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/analytics"
+      }
+    }
+  ]
+}

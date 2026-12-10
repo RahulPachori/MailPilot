@@ -1,0 +1,1225 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MailPilot local API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:4000"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "GET /health",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/auth/google": {
+      "get": {
+        "summary": "GET /auth/google",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/auth/callback": {
+      "get": {
+        "summary": "GET /auth/callback",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/auth/demo": {
+      "post": {
+        "summary": "POST /auth/demo",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "summary": "POST /auth/refresh",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "POST /auth/logout",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/me": {
+      "get": {
+        "summary": "GET /api/me",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/disconnect": {
+      "post": {
+        "summary": "POST /api/disconnect",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/account": {
+      "delete": {
+        "summary": "DELETE /api/account",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "confirm": "DELETE"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/sync": {
+      "post": {
+        "summary": "POST /api/sync",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/status": {
+      "get": {
+        "summary": "GET /api/status",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/ai/health": {
+      "get": {
+        "summary": "GET /api/ai/health",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/settings": {
+      "patch": {
+        "summary": "PATCH /api/settings",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "paused": false,
+                "timezone": "Asia/Kolkata"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mail": {
+      "get": {
+        "summary": "GET /api/mail",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/mail/{id}/html": {
+      "get": {
+        "summary": "Get sanitized email formatting",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ]
+      }
+    },
+    "/api/mail/{id}": {
+      "get": {
+        "summary": "GET /api/mail/{id}",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/threads/{id}": {
+      "get": {
+        "summary": "GET /api/threads/{id}",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/mail/{id}/category": {
+      "patch": {
+        "summary": "PATCH /api/mail/{id}/category",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "category": "ACADEMIC"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mail/{id}/files/{index}": {
+      "get": {
+        "summary": "GET /api/mail/{id}/files/{index}",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "index",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/labels": {
+      "get": {
+        "summary": "GET /api/labels",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/mail/{id}/action": {
+      "post": {
+        "summary": "POST /api/mail/{id}/action",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "action": "archive"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/drafts": {
+      "get": {
+        "summary": "GET /api/drafts",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": []
+      },
+      "post": {
+        "summary": "POST /api/drafts",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "to": [
+                  "your-address@example.com"
+                ],
+                "subject": "MailPilot test",
+                "text": "Testing my local backend."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/drafts/{id}": {
+      "get": {
+        "summary": "GET /api/drafts/{id}",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "put": {
+        "summary": "PUT /api/drafts/{id}",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "to": [
+                  "your-address@example.com"
+                ],
+                "subject": "MailPilot test",
+                "text": "Testing my local backend."
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "DELETE /api/drafts/{id}",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "to": [
+                  "your-address@example.com"
+                ],
+                "subject": "MailPilot test",
+                "text": "Testing my local backend."
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/send": {
+      "post": {
+        "summary": "POST /api/send",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "to": [
+                  "your-address@example.com"
+                ],
+                "subject": "MailPilot test",
+                "text": "Testing my local backend.",
+                "confirm": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ai/{task}": {
+      "post": {
+        "summary": "POST /api/ai/{task}",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "id": "example"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/jobs/{id}": {
+      "get": {
+        "summary": "GET /api/jobs/{id}",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/reminders": {
+      "get": {
+        "summary": "GET /api/reminders",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": []
+      },
+      "post": {
+        "summary": "POST /api/reminders",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "title": "Review application",
+                "type": "TASK",
+                "dueAt": "2027-01-10T12:00:00Z"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reminders/{id}": {
+      "patch": {
+        "summary": "PATCH /api/reminders/{id}",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "status": "COMPLETED"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/reminders/{id}/calendar": {
+      "post": {
+        "summary": "POST /api/reminders/{id}/calendar",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "endAt": "2027-01-10T12:30:00Z"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/insights": {
+      "get": {
+        "summary": "GET /api/insights",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/followups": {
+      "get": {
+        "summary": "GET /api/followups",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/notifications": {
+      "get": {
+        "summary": "GET /api/notifications",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/notifications/{id}": {
+      "patch": {
+        "summary": "PATCH /api/notifications/{id}",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "X-MailPilot",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/analytics": {
+      "get": {
+        "summary": "GET /api/analytics",
+        "responses": {
+          "2XX": {
+            "description": "Request accepted or completed"
+          },
+          "4XX": {
+            "description": "Invalid input, authorization or missing record"
+          },
+          "5XX": {
+            "description": "Provider or backend failure"
+          }
+        },
+        "parameters": []
+      }
+    }
+  }
+}

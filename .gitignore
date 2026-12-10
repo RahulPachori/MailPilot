@@ -1,0 +1,31 @@
+# Dependencies, builds, and local caches
+node_modules/
+dist/
+coverage/
+.npm-cache/
+.vite/
+.chat-models/
+
+# Environment files and local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local queues, databases, and logs
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+
+# Editor and operating system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

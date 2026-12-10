@@ -1,0 +1,6 @@
+node_modules/
+.env
+coverage/
+*.log
+mailpilot-jobs.sqlite*
+.chat-models/
