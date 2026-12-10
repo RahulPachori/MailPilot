@@ -1,5 +1,6 @@
-const apiOrigin = import.meta.env.VITE_API_ORIGIN || "http://localhost:4000";
-export { apiOrigin };
+export const usesMailboxProxy = Boolean(import.meta.env.VITE_RENDER_BACKEND_URL?.trim());
+export const apiOrigin = usesMailboxProxy ? window.location.origin
+  : import.meta.env.VITE_API_ORIGIN || "http://localhost:4000";
 let refresh;
 export function refreshSession() {
   refresh ??= request("/auth/refresh", { method: "POST" }, false).finally(() => {

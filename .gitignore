@@ -4,6 +4,7 @@ dist/
 coverage/
 .npm-cache/
 .vite/
+.vercel/
 .chat-models/
 
 # Environment files and local credentials

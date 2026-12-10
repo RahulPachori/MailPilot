@@ -4,7 +4,7 @@ import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useLocation, use
 import { MutationCache, QueryCache, QueryClient, QueryClientProvider, useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { create } from "zustand";
 import { io } from "socket.io-client";
-import { apiOrigin, demoRequest, request } from "./api";
+import { apiOrigin, demoRequest, request, usesMailboxProxy } from "./api";
 import { Composer, Drafts, GeminiReply, MessageActions } from "./mail-tools";
 import { FollowUps, Notifications, Settings } from "./productivity";
 import { MailboxPanel, mailboxTabs } from "./mailbox-panel";
@@ -107,7 +107,10 @@ function Workspace({ account }) {
   });
   useEffect(() => {
     if (demo) return;
-    const socket = io(apiOrigin, { withCredentials: true });
+    const socket = io(apiOrigin, {
+      withCredentials: true,
+      ...(usesMailboxProxy && { transports: ["polling"] }),
+    });
     const invalidate = (...keys) => keys.forEach(key => client.invalidateQueries({ queryKey: [key] }));
     let mounted = true;
     socket.on("connect", () => invalidate("status", "mailbox", "mail", "reminders", "insights", "followups", "notifications"));

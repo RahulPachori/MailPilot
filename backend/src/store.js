@@ -2,7 +2,11 @@ import mongoose from "mongoose";
 import Redis from "ioredis";
 import { Queue } from "bullmq";
 import pino from "pino";
-process.loadEnvFile(".env");
+try {
+  process.loadEnvFile(".env");
+} catch (error) {
+  if (error.code !== "ENOENT") throw error;
+}
 export const env = process.env,
   log = pino();
 if (

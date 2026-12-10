@@ -39,6 +39,7 @@ import { mailRetentionDays } from "./mail-window.js";
 import { mailBodyVersion } from "./mail-body.js";
 await connect();
 const app = base(env.ORIGIN, env.CALLBACK);
+if (env.RENDER === "true") app.set("trust proxy", 1);
 authRoutes(app);
 for(const file of ["gemini.html","gemini-ui.js"])app.get("/"+file,(_r,s)=>s.sendFile(fileURLToPath(new URL("./"+file,import.meta.url))));
 
@@ -760,7 +761,8 @@ sub.on("message", (_, raw) => {
   const m = JSON.parse(raw);
   io.to(m.owner).emit(m.event, m.data);
 });
-server.listen(Number(env.PORT), "127.0.0.1", async () => {
+const host = env.HOST || (env.RENDER === "true" ? "0.0.0.0" : "127.0.0.1");
+server.listen(Number(env.PORT || 4000), host, async () => {
   if (localMode) await import("./worker.js");
-  log.info("MailPilot API ready at http://localhost:" + env.PORT + "/health");
+  log.info({ address: server.address() }, "MailPilot API ready");
 });
