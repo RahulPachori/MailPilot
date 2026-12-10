@@ -1,14 +1,8 @@
 const renderUrl = process.env.VITE_RENDER_BACKEND_URL?.trim();
 const target = renderUrl ? new URL(renderUrl) : null;
-const privacyUrl = process.env.VITE_PRIVACY_POLICY_URL?.trim();
-const privacy = privacyUrl ? new URL(privacyUrl) : null;
 if (target && (target.protocol !== "https:" || target.username || target.password ||
   target.pathname !== "/" || target.search || target.hash)) {
   throw new Error("VITE_RENDER_BACKEND_URL must be the HTTPS origin of the Render service.");
-}
-if (privacy && (privacy.protocol !== "https:" || privacy.username || privacy.password ||
-  privacy.search || privacy.hash)) {
-  throw new Error("VITE_PRIVACY_POLICY_URL must be the public HTTPS URL of the privacy policy.");
 }
 
 const proxiedRoutes = target ? [
@@ -24,10 +18,8 @@ export const config = {
   outputDirectory: "dist",
   rewrites: [
     ...proxiedRoutes,
-    ...(privacy ? [
-      { source: "/privacy", destination: privacy.href },
-      { source: "/terms", destination: new URL("terms.html", privacy).href },
-    ] : []),
+    { source: "/privacy", destination: "/privacy.html" },
+    { source: "/terms", destination: "/terms.html" },
     { source: "/(.*)", destination: "/index.html" },
   ],
 };
